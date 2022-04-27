@@ -6,3 +6,7 @@
 ## Union / Enum for JS
 ### java like enum can be used for pointer type function ex. https://dev.to/avalander/union-types-with-javascript-4emo  
   <a href="https://gist.github.com/14paxton/685637fd8c513c7539a10f66b2386cfe"> Union Example </a> 
+
+
+## Print separate page from current page
+<a href="https://gist.github.com/14paxton/8bf4b0df10a7c4add52c9d4d2da88879"> print pre-defined page </a>
