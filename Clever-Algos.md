@@ -10,3 +10,6 @@
 
 ## Print separate page from current page
 <a href="https://gist.github.com/14paxton/8bf4b0df10a7c4add52c9d4d2da88879"> print pre-defined page </a>
+
+## Script to fill form example
+<a href="https://gist.github.com/14paxton/fedc95a9b660e1625373bea6f92e4648"> fill form </a>
