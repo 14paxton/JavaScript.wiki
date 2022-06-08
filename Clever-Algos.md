@@ -13,3 +13,6 @@
 
 ## Script to fill form example
 <a href="https://gist.github.com/14paxton/fedc95a9b660e1625373bea6f92e4648"> fill form </a>
+
+## Get All CSS for element and children- returns css string
+> https://gist.github.com/14paxton/70018ca1b4b990db4fbf4edfd1907af8
