@@ -16,3 +16,6 @@
 
 ## Get All CSS for element and children- returns css string
 > https://gist.github.com/14paxton/70018ca1b4b990db4fbf4edfd1907af8
+
+## Create new document and open in new window
+> https://gist.github.com/14paxton/fb7f33fd6f5fa7a15077b6ebf18fca44
