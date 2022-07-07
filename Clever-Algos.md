@@ -19,3 +19,21 @@
 
 ## Create new document and open in new window
 > https://gist.github.com/14paxton/fb7f33fd6f5fa7a15077b6ebf18fca44
+
+## dynamically create and call a function
+```javascript
+var s = doc.createElement('script');
+        s.type = 'text/javascript';
+        let sum = function(){
+            alert('mooo')
+        }
+        const x = sum.toString()
+        var code = `${x}; sum();`
+        try {
+            s.appendChild(doc.createTextNode(code));
+            doc.body.appendChild(s);
+        } catch (e) {
+            s.text = code;
+            doc.body.appendChild(s);
+        }
+```
