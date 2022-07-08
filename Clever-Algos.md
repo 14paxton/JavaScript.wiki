@@ -37,3 +37,14 @@ var s = doc.createElement('script');
             doc.body.appendChild(s);
         }
 ```
+
+## get middle of webpage
+```javascript
+   const x = window.innerWidth / 2;
+        const y = window.innerHeight / 2;
+
+        const eye = document.documentElement
+        const { left, top, width, height } = eye.getBoundingClientRect()
+        const centerX = left + width / 2
+        const centerY = top + height / 2
+```
