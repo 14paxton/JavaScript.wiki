@@ -20,7 +20,7 @@
 ## Create new document and open in new window
 > https://gist.github.com/14paxton/fb7f33fd6f5fa7a15077b6ebf18fca44
 
-## dynamically create and call a function
+## CREATE STRING FUNCTION TO INSERT WHEN DYNAMICALLY CREATING NEW HTML DOCUMENT
 ```javascript
 var s = doc.createElement('script');
         s.type = 'text/javascript';
