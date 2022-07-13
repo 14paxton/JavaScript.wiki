@@ -48,3 +48,23 @@ var s = doc.createElement('script');
         const centerX = left + width / 2
         const centerY = top + height / 2
 ```
+
+
+## create an onload function - was using this to insert a string function for a window popup
+```javascript
+//can use if making string script and inserting via innertext
+//i.e. const script = `<script>${insertReadyFunctionString}</script>`
+const myOnloadFunction = `()=> console.log("this works")`
+export function insertReadyFunctionString() {
+    const readyFunction = `function ready(fn) {
+            if (document.readyState != 'loading'){
+                fn();
+            } else {
+                document.addEventListener('DOMContentLoaded', fn);
+            }
+        }
+
+        ready(${myOnloadFunction})`
+    return readyFunction;
+}
+```
