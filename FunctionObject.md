@@ -11,3 +11,38 @@ console.log("1", Function.prototype.toString.call(cloneNodeToDocument))
     console.log("8", '(' + cloneNodeToDocument + ')()')
     console.log("9",extractFunctionBody(cloneNodeToDocument))
 ```
+
+## get function info
+```javascript
+var FN_ARGS = /^function\s*[^\(]*\(\s*([^\)]*)\)/m;
+var FN_ARG_SPLIT = /,/;
+var FN_ARG = /^\s*(_?)(\S+?)\1\s*$/;
+var STRIP_COMMENTS = /((\/\/.*$)|(\/\*[\s\S]*?\*\/))/mg;
+function annotate(fn) {
+    var $inject,
+        fnText,
+        argDecl,
+        last;
+
+        if (!($inject = fn.$inject)) {
+            $inject = [];
+            if (fn.length) {
+                fnText = fn.toString().replace(STRIP_COMMENTS, '');
+                console.log("text", fnText)
+                argDecl = fnText.match(FN_ARGS);
+                console.log("args", argDecl)
+                argDecl[1].split(FN_ARG_SPLIT).forEach( function(arg){
+                    arg.replace(FN_ARG, function(all, underscore, name){
+                        $inject.push(name);
+                    });
+                });
+            }
+            fn.$inject = $inject;
+        }
+
+        console.log(fn)
+        console.log(fn.toString())
+
+        return $inject;
+}
+```
