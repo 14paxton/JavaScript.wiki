@@ -1,5 +1,15 @@
 ## get function as string
 ```javascript
+function extractFunctionBody(fn) {
+    var reg = /function \((.*)\)[ ]?{(.*)}$/g;
+    var match = reg.exec(fn.toString().replace(/\n/g, ";"));
+    if (match){
+        return match[2];
+    } else {
+        return "";
+    }
+}
+
 console.log("1", Function.prototype.toString.call(cloneNodeToDocument))
     console.log("2",cloneNodeToDocument + '')
     const entire = cloneNodeToDocument.toString()
