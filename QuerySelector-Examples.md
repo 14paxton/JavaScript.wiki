@@ -1,3 +1,27 @@
+## get child
+```javascript
+let listItems = document.querySelectorAll('ul.nav > li');
+```
+
+## siblings example all <a> that follow p immediatly or not
+```javascript
+let links = document.querySelectorAll('p ~ a');
+```
+
+## immediate siblings
+```javascript
+let links = document.querySelectorAll('h1 + a');
+```
+
+## sudo elements
+```javascript
+// second li element in list
+let listItem = document.querySelectorAll('li:nth-child(2)');
+
+//first line of all divs
+let links = document.querySelector('p::first-line');    
+```
+
 ## multiple items
 ```javascript
 document.querySelectorAll('div, span')
