@@ -233,3 +233,25 @@ export function elementsToNewDocument(arrayOfElementObjects, dimensionsObj, addI
     })
 }
 ```
+
+## CDN or workaround for Content Security Policy
+```javascript
+export async function add_Dangerous_CSP_MetaTags(scriptSrcArray, documentElement) {
+    const srcArray = Array.isArray(scriptSrcArray)
+                     ? scriptSrcArray
+                     : [scriptSrcArray]
+
+    const contentType = document.createElement('meta');
+    contentType.httpEquiv = "content-type"
+    contentType.content = "text/html; charset=utf-8 ;"
+
+    return srcArray.map(scriptTagInfoObj => {
+        const metaContentSecurityPolicy = document.createElement('meta');
+        metaContentSecurityPolicy.httpEquiv = 'Content-Security-Policy'
+        metaContentSecurityPolicy.content = `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${scriptTagInfoObj.metaSrcContent} ${scriptTagInfoObj.nonce} ${scriptTagInfoObj.integrity}`
+
+        documentElement.head.prepend(metaContentSecurityPolicy);
+        return metaContentSecurityPolicy
+    })
+}
+```
