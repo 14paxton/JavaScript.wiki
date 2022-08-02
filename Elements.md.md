@@ -82,3 +82,33 @@ export const getChildren = (element) => {
     return childArray;
 }
 ```
+
+## get unrendered element dimensions
+https://gist.github.com/remarkablemark/51ff6d8405d8c023d4aa30c5d0826225
+
+```javascript
+function measure(element, parentNode) {
+    parentNode = parentNode || window.document.documentElement.lastElementChild;
+    element.style.display = 'block';
+    element.style.visibility = 'hidden';
+    element.style.zIndex = -1;
+    parentNode.appendChild(element);
+    const {
+              clientWidth,
+              clientHeight,
+              offsetWidth,
+              offsetHeight,
+              scrollWidth,
+              scrollHeight,
+          } = element;
+    parentNode.removeChild(element);
+    return {
+        clientWidth,
+        clientHeight,
+        offsetWidth,
+        offsetHeight,
+        scrollWidth,
+        scrollHeight,
+    };
+}
+```
