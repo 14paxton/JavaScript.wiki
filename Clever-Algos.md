@@ -18,6 +18,8 @@
 > https://gist.github.com/14paxton/70018ca1b4b990db4fbf4edfd1907af8
 
 ## Create new document and open in new window
+https://contest-server.cs.uchicago.edu/ref/JavaScript/developer.mozilla.org/en-US/docs/Web/API/Window/open.html
+
 > https://gist.github.com/14paxton/fb7f33fd6f5fa7a15077b6ebf18fca44
 
 ## CREATE STRING FUNCTION TO INSERT WHEN DYNAMICALLY CREATING NEW HTML DOCUMENT
