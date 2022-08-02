@@ -235,6 +235,7 @@ export function elementsToNewDocument(arrayOfElementObjects, dimensionsObj, addI
 ```
 
 ## CDN or workaround for Content Security Policy
+
 https://content-security-policy.com/
 https://web.dev/csp/#source-whitelists
 https://stackoverflow.com/questions/31211359/refused-to-load-the-script-because-it-violates-the-following-content-security-po/31219814#31219814
