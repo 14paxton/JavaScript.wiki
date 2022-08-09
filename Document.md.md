@@ -1,3 +1,40 @@
+## CREATE STRING FUNCTION TO INSERT WHEN DYNAMICALLY CREATING NEW HTML DOCUMENT
+```javascript
+var s = doc.createElement('script');
+        s.type = 'text/javascript';
+        let sum = function(){
+            alert('mooo')
+        }
+        const x = sum.toString()
+        var code = `${x}; sum();`
+        try {
+            s.appendChild(doc.createTextNode(code));
+            doc.body.appendChild(s);
+        } catch (e) {
+            s.text = code;
+            doc.body.appendChild(s);
+        }
+```
+
+## create an onload function - was using this to insert a string function for a window popup
+```javascript
+//can use if making string script and inserting via innertext
+//i.e. const script = `<script>${insertReadyFunctionString}</script>`
+const myOnloadFunction = `()=> console.log("this works")`
+export function insertReadyFunctionString() {
+    const readyFunction = `function ready(fn) {
+            if (document.readyState != 'loading'){
+                fn();
+            } else {
+                document.addEventListener('DOMContentLoaded', fn);
+            }
+        }
+
+        ready(${myOnloadFunction})`
+    return readyFunction;
+}
+```
+
 ## dynamically create scripts
 ```javascript
 
