@@ -22,24 +22,6 @@ https://contest-server.cs.uchicago.edu/ref/JavaScript/developer.mozilla.org/en-U
 
 > https://gist.github.com/14paxton/fb7f33fd6f5fa7a15077b6ebf18fca44
 
-## CREATE STRING FUNCTION TO INSERT WHEN DYNAMICALLY CREATING NEW HTML DOCUMENT
-```javascript
-var s = doc.createElement('script');
-        s.type = 'text/javascript';
-        let sum = function(){
-            alert('mooo')
-        }
-        const x = sum.toString()
-        var code = `${x}; sum();`
-        try {
-            s.appendChild(doc.createTextNode(code));
-            doc.body.appendChild(s);
-        } catch (e) {
-            s.text = code;
-            doc.body.appendChild(s);
-        }
-```
-
 ## get middle of webpage
 ```javascript
    const x = window.innerWidth / 2;
@@ -49,24 +31,4 @@ var s = doc.createElement('script');
         const { left, top, width, height } = eye.getBoundingClientRect()
         const centerX = left + width / 2
         const centerY = top + height / 2
-```
-
-
-## create an onload function - was using this to insert a string function for a window popup
-```javascript
-//can use if making string script and inserting via innertext
-//i.e. const script = `<script>${insertReadyFunctionString}</script>`
-const myOnloadFunction = `()=> console.log("this works")`
-export function insertReadyFunctionString() {
-    const readyFunction = `function ready(fn) {
-            if (document.readyState != 'loading'){
-                fn();
-            } else {
-                document.addEventListener('DOMContentLoaded', fn);
-            }
-        }
-
-        ready(${myOnloadFunction})`
-    return readyFunction;
-}
 ```
