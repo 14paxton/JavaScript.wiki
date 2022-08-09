@@ -37,81 +37,53 @@ export function insertReadyFunctionString() {
 
 ## dynamically create scripts
 ```javascript
-
-export const stringBuildPPTX = (tableIdArray) => {
-    return `() => {
-    const pptx = new PptxGenJS();
-    pptx.layout = 'LAYOUT_WIDE';
-    const promiseArray = []
-    let slideObj = {}
-
-    for (let table of [${tableIdArray.toString()}]) {
-        promiseArray.push(new Promise((resolve, reject) => {
-            const slideTitle = table.id
-            const slideNumber = table.id.split('_').pop()
-            createElementToPNGBase64({body: table}, 1304, 696)
-                .then((headerSlideObj) => {
-                    if (headerSlideObj?.body?.url) {
-                        const title = slideTitle
-                        const number = slideNumber
-                        const slide = pptx.addSlide(number)
-                        slide.addImage({data: headerSlideObj?.body?.url, w: '98%', h: '98%', x: 0.2, y: 0.1, sizing: {type: "contain"}});
-                        slide._slideNum = Number(number)
-                        slide._rId = (Number(number) + 1)
-                        slideObj[slideNumber] = slide
-                        resolve(slide)
-                    }else{reject("no data url , return object:", headerSlideObj)}
-                })
-        }))
-    }
-
-    Promise.all(promiseArray).then(slideArray => {
-        console.log("multiple slides created", slideArray)
-        pptx.writeFile({fileName: 'table2slides_demo.pptx'});
-    })
-}`;
-}
-
-export function ready(fn) {
-    if (document.readyState != 'loading') {
-        fn();
-    }
-    else {
-        document.addEventListener('DOMContentLoaded', fn);
-    }
-}
-
+//Functions for dynamically adding script elements
 export function fireReadyScript(stringOnloadScript) {
-    return `ready( ${stringOnloadScript});`
+    const readyFunction = `function ready(fn) {
+            if (document.readyState != 'loading'){
+                fn();
+            } else {
+                document.addEventListener('DOMContentLoaded', fn);
+            }
+        }
+
+        ready(${stringOnloadScript})`
+    return readyFunction;
 }
 
-const whereToAddObject = {head: (documentElement, s) => {documentElement.head.prepend(s)}, body: (documentElement, s) => {documentElement.body.appendChild(s)}}
-function addScript(documentElement, functionToAdd, stringElementName) {
+const whereToAddObject = {
+    head:        (documentElement, s) => {documentElement.head.prepend(s)},
+    body_top:    (documentElement, s) => {documentElement.body.prepend(s)},
+    body_bottom: (documentElement, s) => {documentElement.body.appendChild(s)}
+}
+
+async function addScript(documentElement, functionToAdd, stringElementName) {
     try {
         let s = documentElement.createElement('script');
         s.type = 'text/javascript';
-        const stringFunc = functionToAdd.toString()
+        const stringFunc = cleanWebPackImports(functionToAdd.toString())
         let code = `${stringFunc}`
         try {
             s.appendChild(documentElement.createTextNode(code));
             if (Object.hasOwn(whereToAddObject, stringElementName)) {
-                whereToAddObject[stringElementName](documentElement, s)
+                return Promise.resolve(whereToAddObject[stringElementName](documentElement, s))
             }
         }
         catch (e) {
             s.text = code;
             if (Object.hasOwn(whereToAddObject, stringElementName)) {
-                whereToAddObject[stringElementName](documentElement, s)
+                return Promise.resolve(whereToAddObject[stringElementName](documentElement, s))
             }
         }
     }
     catch (e) {
-        console.error("Can not add script to window:")
+        console.error("Can not add script to window:", e)
+        return Promise.reject("Can not add script to window: " + e)
     }
 }
 
 //pass object example {elementToAppend: [array of functions]}
-export async function addFunctionsAsScript(documentElement, elementFunctionObject) {
+export function addFunctionsAsScript(documentElement, elementFunctionObject) {
     const promises = []
     for (let [stringElementName, arrayOfFunctions] of Object.entries(elementFunctionObject)) {
         const functionArray = Array.isArray(arrayOfFunctions)
@@ -119,27 +91,56 @@ export async function addFunctionsAsScript(documentElement, elementFunctionObjec
                               : [arrayOfFunctions]
 
         functionArray.forEach(functionToAdd => {
-            promises.push(new Promise(resolve => addScript(documentElement, functionToAdd, stringElementName)));
-
+            promises.push(addScript(documentElement, functionToAdd, stringElementName))
         })
     }
 
-    Promise.all(promises)
+    return Promise.all(promises)
 }
 
-export async function addScriptsWithSRC(scriptSrcArray, element) {
+//expecting array of objects {src: cdn url , integrity: (optional) token, nonce: (optional) generated random id for script}
+//and optional documentElement to attach to body
+const scriptAttrObject = {}
+scriptAttrObject.src = (src, scriptTag) => scriptTag.src = src;
+scriptAttrObject.nonce = (nonce, scriptTag) => scriptTag.nonce = nonce;
+scriptAttrObject.integrity = (integrity, scriptTag) => scriptTag.integrity = integrity;
+
+export async function addScriptsWithSRC(scriptSrcArray, documentElement) {
     const srcArray = Array.isArray(scriptSrcArray)
                      ? scriptSrcArray
                      : [scriptSrcArray]
 
-    return srcArray.map(stringSrc => {
+    return srcArray.map(scriptTagInfoObj => {
         const script = document.createElement('script');
-        script.src = `${stringSrc}`
-        if (element) element.head.prepend(script);
+        script.async = true;
+        script.crossOrigin = "anonymous";
+
+        Object.keys(scriptTagInfoObj).forEach(key => {
+            if (scriptAttrObject.hasOwnProperty(key)) {
+                scriptAttrObject[key](scriptTagInfoObj[key], script)
+            }
+        })
+
+        if (documentElement) documentElement.body.prepend(script);
         return script
     })
 }
 
+```
+
+### can pass cdn strings
+```javascript
+const jsDependents = [{
+        src:            `https://cdn.jsdelivr.net/npm/pptxgenjs@3.10.0/dist/pptxgen.bundle.js`,
+        metaSrcContent: `https://cdn.jsdelivr.net`,
+        integrity:      `sha256-Wy9VBv6NL/AYHtNghEzGN525/yDwqqVoNXOScJYakwc=`,
+        nonce:          `cdn-${Math.floor(Math.random() * 35)}`
+    }, {
+        src:            `https://cdn.jsdelivr.net/npm/jszip@3.10.0/dist/jszip.min.js`,
+        metaSrcContent: `https://cdn.jsdelivr.net`,
+        integrity:      `sha256-RJEp/lRYoP8E7Mlpwa0GG4iCrDTmCSa8jxO6NrYUrOQ=`,
+        nonce:          `cdn-${Math.floor(Math.random() * 35)}`
+    }]
 ```
 
 ## clone element to base64 png
@@ -278,22 +279,34 @@ https://web.dev/csp/#source-whitelists
 https://stackoverflow.com/questions/31211359/refused-to-load-the-script-because-it-violates-the-following-content-security-po/31219814#31219814
 
 ```javascript
-export async function add_Dangerous_CSP_MetaTags(scriptSrcArray, documentElement) {
-    const srcArray = Array.isArray(scriptSrcArray)
-                     ? scriptSrcArray
-                     : [scriptSrcArray]
+export function createPPTXFromDataURL(elementDimensionObjectArray, pptxTitle, pptxFileName, author, subject) {
+    return new Promise(resolvePPTBuild => {
+        if (elementDimensionObjectArray) {
+            const pptx = new PptxGenJS()
+            pptx.layout = "LAYOUT_WIDE";
+            pptx.title = pptxTitle
+                         ? pptxTitle
+                         : 'talent_grid_to_pptx'
+            pptx.subject = subject
+            pptx.author = author
 
-    const contentType = document.createElement('meta');
-    contentType.httpEquiv = "content-type"
-    contentType.content = "text/html; charset=utf-8 ;"
+            console.log("elementDimensionObjectArray", elementDimensionObjectArray)
+            const slidePromises = elementDimensionObjectArray.map((obj, index) => {
+                const slideName = `${pptx.title}_${index}`
+                const buildSlideFunction = Array.isArray(obj)
+                                           ? fillSlideHorizontalMultiImage
+                                           : fillSlideTemplate
+                return new Promise(resolve => resolve(buildSlideFunction(pptx, obj, slideName)))
+            })
 
-    return srcArray.map(scriptTagInfoObj => {
-        const metaContentSecurityPolicy = document.createElement('meta');
-        metaContentSecurityPolicy.httpEquiv = 'Content-Security-Policy'
-        metaContentSecurityPolicy.content = `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${scriptTagInfoObj.metaSrcContent} ${scriptTagInfoObj.nonce} ${scriptTagInfoObj.integrity}`
+            Promise.all(slidePromises).then(slides => {
+                slides.forEach(slide => {
+                    pptx.addSlide({masterName: `${slide}_slide`})
+                })
 
-        documentElement.head.prepend(metaContentSecurityPolicy);
-        return metaContentSecurityPolicy
+                resolvePPTBuild(defaultPPTReturnObject('', slides, {writePPT: (fileName, compress) => writePPTXFile(pptx, fileName, !!compress, pptxFileName)}))
+            })
+        }
     })
 }
 ```
