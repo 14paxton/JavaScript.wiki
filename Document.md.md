@@ -279,34 +279,22 @@ https://web.dev/csp/#source-whitelists
 https://stackoverflow.com/questions/31211359/refused-to-load-the-script-because-it-violates-the-following-content-security-po/31219814#31219814
 
 ```javascript
-export function createPPTXFromDataURL(elementDimensionObjectArray, pptxTitle, pptxFileName, author, subject) {
-    return new Promise(resolvePPTBuild => {
-        if (elementDimensionObjectArray) {
-            const pptx = new PptxGenJS()
-            pptx.layout = "LAYOUT_WIDE";
-            pptx.title = pptxTitle
-                         ? pptxTitle
-                         : 'talent_grid_to_pptx'
-            pptx.subject = subject
-            pptx.author = author
+export async function add_Dangerous_CSP_MetaTags(scriptSrcArray, documentElement) {
+    const srcArray = Array.isArray(scriptSrcArray)
+                     ? scriptSrcArray
+                     : [scriptSrcArray]
 
-            console.log("elementDimensionObjectArray", elementDimensionObjectArray)
-            const slidePromises = elementDimensionObjectArray.map((obj, index) => {
-                const slideName = `${pptx.title}_${index}`
-                const buildSlideFunction = Array.isArray(obj)
-                                           ? fillSlideHorizontalMultiImage
-                                           : fillSlideTemplate
-                return new Promise(resolve => resolve(buildSlideFunction(pptx, obj, slideName)))
-            })
+    const contentType = document.createElement('meta');
+    contentType.httpEquiv = "content-type"
+    contentType.content = "text/html; charset=utf-8 ;"
 
-            Promise.all(slidePromises).then(slides => {
-                slides.forEach(slide => {
-                    pptx.addSlide({masterName: `${slide}_slide`})
-                })
+    return srcArray.map(scriptTagInfoObj => {
+        const metaContentSecurityPolicy = document.createElement('meta');
+        metaContentSecurityPolicy.httpEquiv = 'Content-Security-Policy'
+        metaContentSecurityPolicy.content = `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${scriptTagInfoObj?.metaSrcContent} ${scriptTagInfoObj?.nonce} ${scriptTagInfoObj?.integrity}`
 
-                resolvePPTBuild(defaultPPTReturnObject('', slides, {writePPT: (fileName, compress) => writePPTXFile(pptx, fileName, !!compress, pptxFileName)}))
-            })
-        }
+        documentElement.head.prepend(metaContentSecurityPolicy);
+        return metaContentSecurityPolicy
     })
 }
 ```
