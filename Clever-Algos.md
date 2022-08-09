@@ -35,5 +35,5 @@ https://contest-server.cs.uchicago.edu/ref/JavaScript/developer.mozilla.org/en-U
 
 ## run an async await inline
 ```javascript
-            // (async () => { await createDataUrls(clonedTableArray, dimensionsObj, additionalSlides, resolveURLCreation, rejectURL)})()
+(async () => { await createDataUrls(clonedTableArray, dimensionsObj, additionalSlides, resolveURLCreation, rejectURL)})()
 ```
