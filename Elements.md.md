@@ -38,30 +38,34 @@ export const createRow = async (row, index, newBody) => {
     return newRow
 }
 
-export const createTable = async (tableRows, rowIndex, elementsObject, divToAppend, width, height) => {
+export const createTable = async (tableRows, rowIndex, elementsObject, divToAppend) => {
     if (elementsObject && elementsObject?.body?.nodeName === 'TABLE') {
         const table = elementsObject.body
-        const tableId = `table_${rowIndex + 1}`
-        const newTable = createClone(table, true, width, height)
-        newTable.id = tableId
-        newTable.tBodies[0].innerHTML = ''
+        const tableId = `clone_table_${rowIndex + 1}`
+        const {nodeClone: newTable, widthToSet, heightToSet} = buildNewNodeClone(table, tableId, null, null, true, true)
+        newTable.tBodies[0].remove()
+        const tBody = newTable.createTBody()
+        const tFoot = newTable.createTFoot()
+        const tHead = newTable.createTHead()
+        tHead.innerHTML = table.tHead.innerHTML
+        tFoot.innerHTML = table.tFoot.innerHTML
 
-        const rowPromises = tableRows.map((row, index) => new Promise(resolve => resolve(createRow(row, index, newTable.tBodies[0]))))
-        Promise.all(rowPromises).then(resolved => {
+        const rowPromises = tableRows.map((row, index) => new Promise(resolve => resolve(createRow(row, index, tBody))))
+        await Promise.all(rowPromises).then(resolved => {
             console.log(`rows for table ${tableId} added`)
         })
 
         const tableWrapper = document.createElement('div')
-        tableWrapper.id = `table_wrapper_${rowIndex + 1}`
+        tableWrapper.id = `clone_table_wrapper_${rowIndex + 1}`
         if (elementsObject?.header) {
-            const newHeader = createClone(elementsObject?.header, false)
+            const {nodeClone: newHeader, widthToSet, heightToSet} = buildNewNodeClone(elementsObject?.header, null, null, null, true, true)
             tableWrapper.appendChild(newHeader)
         }
 
         tableWrapper.appendChild(newTable)
-        divToAppend.appendChild(tableWrapper);
+        if (divToAppend) divToAppend.appendChild(tableWrapper);
 
-        return tableWrapper.id
+        return tableWrapper
     }
 }
 ```
@@ -87,28 +91,36 @@ export const getChildren = (element) => {
 https://gist.github.com/remarkablemark/51ff6d8405d8c023d4aa30c5d0826225
 
 ```javascript
-function measure(element, parentNode) {
+function getWidthAndHeight(node) {
+    const width = node.scrollWidth || node.offsetWidth || measure(node, 'scrollWidth')
+    const height = node.scrollHeight || node.offsetHeight || measure(node, 'scrollHeight')
+    return {width, height}
+}
+
+function measure(element, returnValue, parentNode) {
     parentNode = parentNode || window.document.documentElement.lastElementChild;
+    const display = element.style.display
+    const zIndex = element.style.zIndex
+    const visibility = element.style.visibility
+
     element.style.display = 'block';
     element.style.visibility = 'hidden';
     element.style.zIndex = -1;
     parentNode.appendChild(element);
-    const {
-              clientWidth,
-              clientHeight,
-              offsetWidth,
-              offsetHeight,
-              scrollWidth,
-              scrollHeight,
-          } = element;
+    const {clientWidth, clientHeight, offsetWidth, offsetHeight, scrollWidth, scrollHeight} = element;
     parentNode.removeChild(element);
+    element.style.display = display
+    element.style.visibility = visibility
+    element.style.zIndex = zIndex
+
+    const returnObj = {clientWidth: clientWidth, clientHeight: clientHeight, offsetWidth: offsetWidth, offsetHeight: offsetHeight, scrollWidth: scrollWidth, scrollHeight: scrollHeight}
+
+    if (returnObj.hasOwnProperty(returnValue)) {
+        return returnObj[returnValue]
+    }
+
     return {
-        clientWidth,
-        clientHeight,
-        offsetWidth,
-        offsetHeight,
-        scrollWidth,
-        scrollHeight,
+        clientWidth, clientHeight, offsetWidth, offsetHeight, scrollWidth, scrollHeight,
     };
 }
 ```
