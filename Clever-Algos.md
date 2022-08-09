@@ -32,3 +32,8 @@ https://contest-server.cs.uchicago.edu/ref/JavaScript/developer.mozilla.org/en-U
         const centerX = left + width / 2
         const centerY = top + height / 2
 ```
+
+## run an async await inline
+```javascript
+            // (async () => { await createDataUrls(clonedTableArray, dimensionsObj, additionalSlides, resolveURLCreation, rejectURL)})()
+```
