@@ -1,3 +1,6 @@
+## query selector specs
+https://www.w3.org/TR/selectors-4/#attribute-selectors
+
 ## get child
 ```javascript
 let listItems = document.querySelectorAll('ul.nav > li');
