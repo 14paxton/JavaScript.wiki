@@ -1,5 +1,10 @@
 ## get form data
 ```javascript
+const data = Object.fromEntries(new FormData(document.forms.requestForm).entries());
+  console.log(data)
+```
+
+```javascript
 document.querySelector('form').addEventListener('submit', (e) => {
   const data = Object.fromEntries(new FormData(e.target).entries());
   console.log(data)
