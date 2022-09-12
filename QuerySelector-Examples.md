@@ -55,6 +55,11 @@ document.querySelectorAll(‘tbody td:not(.MuiTableCell-alignRight)’)
 querySelectorAll(‘tr:nth-of-type(2n+1)’)
 ```
 
+## multi select
+```javascript
+querySelectorAll(`tbody td:nth-child(1), tfoot  tr:first-child > td`)
+```
+
 ## input
 ```javascript
 <input type="checkbox" id="c2" name="c2" value="DE039230952"/>
