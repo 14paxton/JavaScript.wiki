@@ -37,3 +37,35 @@ https://contest-server.cs.uchicago.edu/ref/JavaScript/developer.mozilla.org/en-U
 ```javascript
 (async () => { await createDataUrls(clonedTableArray, dimensionsObj, additionalSlides, resolveURLCreation, rejectURL)})()
 ```
+
+## load html into html doc 
+```javascript
+//************** Add path to files to test **********************//
+    //path to html file you want to use
+    const pathToHTML = '/Yuma_Regional/yuma_regional_launch.html';
+    //path to html file you want to use
+
+
+    //path to css file
+    const cssFilePath = '01Launch_Page_Default_Template.css'
+    //path to css file
+    //************** Add path to files to test **********************//
+
+
+    const cssLink = document.createElement('link')
+    cssLink.rel = "stylesheet"
+    cssLink.type = 'text/css'
+    cssLink.href = cssFilePath
+    document.querySelector('head').appendChild(cssLink)
+
+    window.addEventListener("load", async function () {
+        const promise = await fetchHTMLFile(pathToHTML)
+        const html = await promise.text()
+        document.querySelector('body').innerHTML = html;
+    }, false);
+
+
+    async function fetchHTMLFile(path) {
+        return await fetch(path)
+    }
+```
