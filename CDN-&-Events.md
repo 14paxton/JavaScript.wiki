@@ -6,6 +6,7 @@
 > place in head or body
 
 ```javascript 
+<script>
     const cdnLoadErrorFallback = {
         "jquery": "https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js",
         "bootstrap": "https://netdna.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js",
@@ -45,13 +46,14 @@
 <script id="validator" onload="cdnLoaded()" onerror="cdnError(this)" src="/TBEX/assets/validator.min.js"></script>
 <script id="h5f" onload="cdnLoaded()" onerror="cdnError(this)" src="/TBEX/assets/h5f.min.js"></script>
 ```
+
 > alt can check for existence of function from package and write or append to document or body or head
 
 ```javascript
 <script>
     if (typeof jQuery === 'undefined') {
         // \x3c used to keep script from ending
-        // document.write('<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js">\x3C/script>');
+        document.write('<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js">\x3C/script>');
     }
 </script>
 ```
