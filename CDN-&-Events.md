@@ -1,8 +1,60 @@
-CDN Fallback
+### CDN Fallback
 
    `<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>`
    `<script>!window.jQuery && document.write('<script src="/js/libs/jquery-1.11.1.min.js"><\/script>')</script>`
 
+> place in head or body
+
+```javascript 
+    const cdnLoadErrorFallback = {
+        "jquery": "https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js",
+        "bootstrap": "https://netdna.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js",
+        "validator": "https://s3.amazonaws.com/tb.tbex.rsrcs/lib.common/js/bootstrap-validator/dist/validator.min.js",
+        "h5f": "https://s3.amazonaws.com/tb.tbex.rsrcs/lib.common/js/H5F/h5f.min.js"
+    }
+
+    function cdnLoaded(x) {
+        console.log('loaded', x);
+    }
+
+    function buildScript(id) {
+        const script = document.createElement('script');
+        script.id = "test"
+        script.async = true;
+        script.crossOrigin = "anonymous";
+        script.fetchpriority = 'high';
+        script.setAttribute('referrerpolicy', 'origins');
+        script.setAttribute('type', 'text/javascript');
+        script.setAttribute('src', cdnLoadErrorFallback[id]);
+
+        document.write(`<script src=${cdnLoadErrorFallback[id]}>\x3C/script>`)
+    }
+
+    function cdnError(script) {
+        const {id, src} = script
+        console.log(`error loading ${id}`, src);
+
+        if (Object.hasOwn(cdnLoadErrorFallback, id)) {
+            buildScript(id)
+        }
+    }
+
+</script>
+<script id="jquery" onload="cdnLoaded()" onerror="cdnError(this)" src="/TBEX/assets/jquery.min.js"></script>
+<script id="bootstrap" onload="cdnLoaded()" onerror="cdnError(this)" src="/TBEX/assets/bootstrap.min.js"></script>
+<script id="validator" onload="cdnLoaded()" onerror="cdnError(this)" src="/TBEX/assets/validator.min.js"></script>
+<script id="h5f" onload="cdnLoaded()" onerror="cdnError(this)" src="/TBEX/assets/h5f.min.js"></script>
+```
+> alt can check for existence of function from package and write or append to document or body or head
+
+```javascript
+<script>
+    if (typeof jQuery === 'undefined') {
+        // \x3c used to keep script from ending
+        // document.write('<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js">\x3C/script>');
+    }
+</script>
+```
 # Monitor Events-https://stackoverflow.com/questions/10213703/how-do-i-view-events-fired-on-an-element-in-chrome-devtools
 
  o   You can use monitorEvents function.
