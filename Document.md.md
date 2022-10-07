@@ -298,3 +298,6 @@ export async function add_Dangerous_CSP_MetaTags(scriptSrcArray, documentElement
     })
 }
 ```
+
+## Create New Document from html file and insert into window.document
+[GIST for HTML to new Document streamer](https://gist.github.com/14paxton/a5a6b17131a2791b757973f866e3eb98)
