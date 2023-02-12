@@ -69,3 +69,35 @@ https://contest-server.cs.uchicago.edu/ref/JavaScript/developer.mozilla.org/en-U
         return await fetch(path)
     }
 ```
+
+## Conditionally load scripts included in HTML by manipulating the type attribute
+
+```javascript
+if (conditional === true) {
+
+const cScripts = document.querySelectorAll('.conditional');
+
+cScripts.forEach((item) => {
+
+const script = document.createElement('script');
+
+const attrs = item.getAttributeNames();
+
+attrs.forEach((attr) => {
+
+script.setAttribute(attr, item.getAttribute(attr));
+
+});
+
+script.type = 'text/javascript';
+
+script.async = false;
+
+item.remove();
+
+document.head.appendChild(script);
+
+})
+
+}
+```
