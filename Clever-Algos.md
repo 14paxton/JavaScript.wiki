@@ -22,6 +22,10 @@ https://contest-server.cs.uchicago.edu/ref/JavaScript/developer.mozilla.org/en-U
 
 > https://gist.github.com/14paxton/fb7f33fd6f5fa7a15077b6ebf18fca44
 
+---
+##[Add to Reddit Custom Feed](https://gist.github.com/14paxton/63944ec7e8bcd0e7ee9b97e3dc6fd48e)
+---
+
 ## get middle of webpage
 ```javascript
    const x = window.innerWidth / 2;
