@@ -17,3 +17,13 @@ function RGBToHex(rgb) {
       */
   }
 ```
+
+# Create Style element insert into document head
+
+```javascript
+generateRulesAll(tableRef.current).then((css) => {
+      const styleElement = document.createElement('style');
+      styleElement.innerText = css;
+      iframeRef?.current.contentWindow.document.head.appendChild(styleElement);
+    });
+```
