@@ -1,4 +1,5 @@
 ## creating new window with html document
+
 ```javascript
 function newWindowDimensions(width, height, x_axis, y_axis) {
     const dualScreenLeft = window.screenLeft !== undefined

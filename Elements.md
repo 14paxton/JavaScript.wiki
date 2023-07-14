@@ -1,4 +1,5 @@
 ## create clone
+
 ```javascript
 function createClone(element, setCSS, width, height) {
     const newElement = element.cloneNode(true)
@@ -31,6 +32,7 @@ function createClone(element, setCSS, width, height) {
 ```
 
 ## create table
+
 ```javascript
 export const createRow = async (row, index, newBody) => {
     const newRow = newBody.insertRow(index)
@@ -71,6 +73,7 @@ export const createTable = async (tableRows, rowIndex, elementsObject, divToAppe
 ```
 
 ## get children
+
 ```javascript
 export const getChildren = (element) => {
     let childArray = []
@@ -88,6 +91,7 @@ export const getChildren = (element) => {
 ```
 
 ## get unrendered element dimensions
+
 https://gist.github.com/remarkablemark/51ff6d8405d8c023d4aa30c5d0826225
 
 ```javascript

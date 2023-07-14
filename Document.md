@@ -1,26 +1,30 @@
 ## CREATE STRING FUNCTION TO INSERT WHEN DYNAMICALLY CREATING NEW HTML DOCUMENT
+
 ```javascript
 var s = doc.createElement('script');
-        s.type = 'text/javascript';
-        let sum = function(){
-            alert('mooo')
-        }
-        const x = sum.toString()
-        var code = `${x}; sum();`
-        try {
-            s.appendChild(doc.createTextNode(code));
-            doc.body.appendChild(s);
-        } catch (e) {
-            s.text = code;
-            doc.body.appendChild(s);
-        }
+s.type = 'text/javascript';
+let sum = function () {
+    alert('mooo')
+}
+const x = sum.toString()
+var code = `${x}; sum();`
+try {
+    s.appendChild(doc.createTextNode(code));
+    doc.body.appendChild(s);
+}
+catch (e) {
+    s.text = code;
+    doc.body.appendChild(s);
+}
 ```
 
 ## create an onload function - was using this to insert a string function for a window popup
+
 ```javascript
 //can use if making string script and inserting via innertext
 //i.e. const script = `<script>${insertReadyFunctionString}</script>`
 const myOnloadFunction = `()=> console.log("this works")`
+
 export function insertReadyFunctionString() {
     const readyFunction = `function ready(fn) {
             if (document.readyState != 'loading'){
@@ -36,6 +40,7 @@ export function insertReadyFunctionString() {
 ```
 
 ## dynamically create scripts
+
 ```javascript
 //Functions for dynamically adding script elements
 export function fireReadyScript(stringOnloadScript) {
@@ -129,21 +134,23 @@ export async function addScriptsWithSRC(scriptSrcArray, documentElement) {
 ```
 
 ### can pass cdn strings
+
 ```javascript
 const jsDependents = [{
-        src:            `https://cdn.jsdelivr.net/npm/pptxgenjs@3.10.0/dist/pptxgen.bundle.js`,
-        metaSrcContent: `https://cdn.jsdelivr.net`,
-        integrity:      `sha256-Wy9VBv6NL/AYHtNghEzGN525/yDwqqVoNXOScJYakwc=`,
-        nonce:          `cdn-${Math.floor(Math.random() * 35)}`
-    }, {
-        src:            `https://cdn.jsdelivr.net/npm/jszip@3.10.0/dist/jszip.min.js`,
-        metaSrcContent: `https://cdn.jsdelivr.net`,
-        integrity:      `sha256-RJEp/lRYoP8E7Mlpwa0GG4iCrDTmCSa8jxO6NrYUrOQ=`,
-        nonce:          `cdn-${Math.floor(Math.random() * 35)}`
-    }]
+    src:            `https://cdn.jsdelivr.net/npm/pptxgenjs@3.10.0/dist/pptxgen.bundle.js`,
+    metaSrcContent: `https://cdn.jsdelivr.net`,
+    integrity:      `sha256-Wy9VBv6NL/AYHtNghEzGN525/yDwqqVoNXOScJYakwc=`,
+    nonce:          `cdn-${Math.floor(Math.random() * 35)}`
+}, {
+    src:            `https://cdn.jsdelivr.net/npm/jszip@3.10.0/dist/jszip.min.js`,
+    metaSrcContent: `https://cdn.jsdelivr.net`,
+    integrity:      `sha256-RJEp/lRYoP8E7Mlpwa0GG4iCrDTmCSa8jxO6NrYUrOQ=`,
+    nonce:          `cdn-${Math.floor(Math.random() * 35)}`
+}]
 ```
 
 ## clone element to base64 png
+
 ```javascript
 function svgToDataURL(svg) {
     return Promise.resolve()
@@ -300,4 +307,5 @@ export async function add_Dangerous_CSP_MetaTags(scriptSrcArray, documentElement
 ```
 
 ## Create New Document from html file and insert into window.document
+
 [GIST for HTML to new Document streamer](https://gist.github.com/14paxton/a5a6b17131a2791b757973f866e3eb98)

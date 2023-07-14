@@ -1,30 +1,31 @@
 ## download a new file
+
 ```javascript
 const formV = document.querySelector("input");
 const btn = document.querySelector("button");
 
-btn.addEventListener("click" , (e)=>{
+btn.addEventListener("click", (e) => {
     e.preventDefault();
-    
+
     filefetch(formV.value);
 })
 
-function filefetch(url){
+function filefetch(url) {
     fetch(url)
-    .then(resp => resp.blob())
+        .then(resp => resp.blob())
 
 
-    .then(file => {
-        let tURL = URL.createObjectURL(file);
-        let aTag = document.createElement("a");
-        aTag.href = tURL;
-        aTag.download = "file name";
-        document.body.appendChild(aTag);
-        aTag.click();
-        aTag.remove();
-        URL.revokeObjectURL(tURL);
+        .then(file => {
+            let tURL = URL.createObjectURL(file);
+            let aTag = document.createElement("a");
+            aTag.href = tURL;
+            aTag.download = "file name";
+            document.body.appendChild(aTag);
+            aTag.click();
+            aTag.remove();
+            URL.revokeObjectURL(tURL);
 
-    })
+        })
 }
 
 ```
